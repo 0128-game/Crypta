@@ -1,0 +1,245 @@
+/* ==========================================================
+   atk-console.css  裏面のステージ画面（コンソール型）
+   上：ステージの帯 ／ 中：線のレーン ／ 下：作業スペース
+   拡大・移動する盤面は、使わない。どの画面の大きさでも、文字は読める大きさのまま。
+   ========================================================== */
+.atk-console {
+  --band: #3B3F66;
+  --c: #8A8FAE;
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) var(--mb-h, 240px);
+  background: var(--bg);
+  border-top: 2px solid var(--line);
+}
+.atk-console.is-auto { grid-template-rows: auto minmax(0, 1fr); }
+
+/* ---------- 上：ステージの帯 ---------- */
+.ac-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 1rem;
+  padding: 0.55rem 1rem;
+  background: var(--surface);
+  border-bottom: 2px solid var(--paper-deep);
+}
+.ac-title { flex: 1 1 22rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; min-width: 0; }
+.ac-title h1 { margin: 0; font-size: 1.1rem; font-weight: 800; line-height: 1.35; }
+.ac-badge { padding: 0.1rem 0.55rem; font-size: 0.78rem; font-weight: 800; color: #fff; background: var(--band); border-radius: 4px; white-space: nowrap; }
+.ac-role { padding: 0.1rem 0.55rem; font-size: 0.8rem; font-weight: 800; color: var(--band); background: var(--paper-deep); border-radius: 4px; white-space: nowrap; }
+.is-mallory .ac-role { color: #fff; background: var(--mallory); }
+.is-eve .ac-role { color: #fff; background: var(--eve); }
+.ac-part { font-size: 0.8rem; font-weight: 800; color: var(--ink-soft); }
+.ac-goal { order: 3; flex: 1 1 100%; display: flex; align-items: center; gap: 0.45rem; min-width: 0; padding: 0.35rem 0.8rem; background: var(--bg); border-left: 4px solid var(--band); border-radius: 4px; }
+.ac-goal-k { font-size: 0.75rem; font-weight: 800; color: var(--ink-soft); white-space: nowrap; }
+.ac-goal-mark { font-size: 0.8rem; color: var(--band); }
+.ac-goal-t { font-weight: 800; line-height: 1.4; }
+.ac-goal.is-done { border-left-color: #347C79; }
+.ac-goal.is-done .ac-goal-mark { color: #347C79; }
+.ac-goal.is-done .ac-goal-t { color: var(--ink-soft); text-decoration: line-through; }
+.ac-actions { flex: 0 1 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.4rem; }
+.ac-actions .button { padding: 0.4rem 0.9rem; font-size: 0.88rem; }
+.ac-link { font-size: 0.85rem; font-weight: 700; color: var(--ink-soft); }
+.atk-console .atk-moves { padding: 0.3rem 0.8rem; font-weight: 800; background: var(--bg); border-radius: var(--r-pill); }
+.ac-change { order: 4; flex: 1 1 100%; margin: 0; font-size: 0.88rem; line-height: 1.6; color: var(--ink); }
+.ac-change b { margin-right: 0.6rem; padding: 0.05rem 0.5rem; font-size: 0.78rem; color: #fff; background: var(--mallory); border-radius: 4px; }
+
+/* ---------- 中：レーン ---------- */
+.ac-stage { position: relative; display: flex; min-height: 0; }
+.ac-main { flex: 1 1 auto; min-width: 0; overflow-y: auto; padding: 0.8rem 1rem 1.2rem; display: flex; flex-direction: column; gap: 0.7rem; }
+
+.ac-coach { position: static; transform: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.8rem; width: auto; max-width: none; margin: 0; padding: 0.6rem 0.9rem; background: #FFF6D6; border: 0; border-left: 5px solid #E0B63A; border-radius: 6px; box-shadow: none; }
+.ac-coach .coach-step { margin: 0; font-size: 0.78rem; font-weight: 800; color: #8a6a00; white-space: nowrap; }
+.ac-coach .coach-text { margin: 0; font-weight: 700; line-height: 1.55; }
+
+.ac-demo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.8rem; padding: 0.7rem 1rem; color: #fff; background: var(--band); border-radius: 8px; }
+.ac-demo.is-bad { background: var(--mallory); }
+.ac-demo.is-safe { background: #347C79; }
+.ac-demo-tag { font-size: 0.78rem; font-weight: 800; opacity: 0.85; }
+.ac-demo-title { font-size: 1.1rem; }
+.ac-demo-line { flex-basis: 100%; font-weight: 600; line-height: 1.6; }
+
+.ac-banner { position: static; transform: none; max-width: none; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.8rem; padding: 0.6rem 1rem; color: #fff; background: var(--band); border-radius: 8px; box-shadow: none; }
+.is-fresh .ac-banner { animation: ac-pop 0.45s cubic-bezier(.2,1.4,.4,1) both; }
+@keyframes ac-pop { from { transform: scale(0.96); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.ac-zones { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 7.5rem; gap: 0.6rem; font-size: 0.75rem; font-weight: 800; color: var(--ink-soft); }
+.ac-zone-c { text-align: center; color: var(--band); }
+.ac-zone-r { text-align: right; }
+
+.ac-field { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 7.5rem; gap: 0.6rem; align-items: stretch; }
+.ac-side { display: flex; flex-direction: column; gap: 0.4rem; }
+.ac-side .ac-person { flex: 1 1 auto; min-height: 6rem; }
+.ac-public { display: flex; flex-direction: column; background: rgba(207, 203, 232, 0.35); border-radius: 8px; }
+.ac-lanes { display: flex; flex-direction: column; gap: 0.6rem; padding: 0.5rem 0; }
+.ac-empty { margin: 1rem 0; text-align: center; font-weight: 800; color: var(--ink-soft); }
+.ac-lane { display: flex; flex-direction: column; gap: 0.35rem; transition: opacity 0.2s; }
+.ac-lane.is-dim { opacity: 0.45; }
+
+/* 両端の人（霧） */
+.ac-person { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; padding: 0.4rem; background: rgba(94, 100, 130, 0.16); border-radius: 8px; overflow: visible; }
+.ac-person-fig { filter: blur(3px) grayscale(1); opacity: 0.35; transition: filter 1s, opacity 1s; }
+.ac-person-name { font-size: 0.82rem; font-weight: 800; color: var(--ink-soft); }
+.ac-person-fog { font-size: 0.7rem; color: var(--ink-soft); }
+.ac-person.is-clear { background: var(--surface); box-shadow: inset 0 0 0 2px var(--paper-deep); }
+.ac-person.is-clear .ac-person-fig { filter: none; opacity: 1; }
+.ac-person.is-clear .ac-person-name { color: var(--ink); }
+.ac-voices { padding: 0 1rem; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.4rem; }
+.ac-voice { max-width: 34rem; padding: 0.4rem 0.7rem; font-size: 0.85rem; font-weight: 700; line-height: 1.5; color: var(--ink); background: #fff; border: 2px solid #347C79; border-radius: 8px; }
+.ac-voice.is-alice { margin-right: auto; }
+.ac-voice.is-no { border-color: var(--mallory); }
+.is-fresh .ac-voice { animation: ac-pop 0.4s ease 0.8s both; }
+
+/* 線（トラック）と、通信カード */
+.ac-track { position: relative; display: flex; align-items: center; justify-content: center; min-height: 5.2rem; padding: 0.3rem 1.5rem; }
+.ac-track-line { position: absolute; left: 0; right: 0.6rem; top: 50%; height: 6px; margin-top: -3px; background: var(--c); border-radius: 3px; }
+.ac-track-line::after { content: ""; position: absolute; right: -0.6rem; top: 50%; margin-top: -8px; border: 8px solid transparent; border-left: 11px solid var(--c); border-right: 0; }
+.ac-lane.is-key .ac-track-line { background: repeating-linear-gradient(90deg, var(--c) 0 6px, transparent 6px 14px); }
+.ac-lane.is-done .ac-track-line, .ac-lane.is-grabbed .ac-track-line { opacity: 0.35; }
+.ac-lane.is-grabbed .ac-track-line { background: repeating-linear-gradient(90deg, var(--mallory) 0 10px, transparent 10px 18px); }
+.ac-track-dot { position: absolute; top: 50%; left: 0; width: 14px; height: 14px; margin-top: -7px; background: var(--c); border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 2px var(--c); animation: ac-flow 6s linear infinite; }
+@keyframes ac-flow { from { left: 0; } to { left: calc(100% - 20px); } }
+@media (prefers-reduced-motion: reduce) { .ac-track-dot { animation: none; left: 1rem; } }
+
+.ac-pkt { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 0.25rem; width: min(100%, 36rem); padding: 0.55rem 0.85rem; font: inherit; text-align: left; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-left: 8px solid var(--c); border-radius: 8px; box-shadow: 0 3px 0 rgba(35, 40, 66, 0.25); cursor: pointer; transition: transform 0.12s, box-shadow 0.12s; }
+.ac-pkt:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 5px 0 rgba(35, 40, 66, 0.25); }
+.ac-pkt:disabled { cursor: default; opacity: 0.6; box-shadow: none; }
+.ac-lane.is-sel .ac-pkt { outline: 4px solid #E0B63A; outline-offset: 2px; }
+.ac-pkt-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; font-size: 0.78rem; font-weight: 800; }
+.ac-pkt-no { padding: 0.05rem 0.45rem; color: #fff; background: var(--band); border-radius: 4px; }
+.ac-pkt-kind { padding: 0.05rem 0.45rem; color: #fff; background: var(--c); border-radius: 4px; }
+.ac-pkt:not(.is-analysed) .ac-pkt-kind { color: var(--ink-soft); background: var(--paper-deep); }
+.ac-pkt-mod { padding: 0.05rem 0.45rem; color: #fff; background: var(--mallory); border-radius: 4px; }
+.ac-pkt-state { margin-left: auto; color: var(--ink-soft); font-weight: 700; }
+.ac-pkt-body { font-size: 0.98rem; font-weight: 700; line-height: 1.5; word-break: break-all; }
+.ac-pkt:not(.is-analysed) .ac-pkt-body { color: var(--ink-soft); }
+.ac-pkt-chips { font-size: 0.78rem; font-weight: 700; color: var(--band); }
+.ac-pkt-hint { font-size: 0.72rem; font-weight: 700; color: var(--ink-soft); }
+.ac-lane.is-sel .ac-pkt-hint { color: #8a6a00; }
+
+/* 落ちている物 */
+.ac-shelf { padding: 0.6rem 0.8rem; background: rgba(207, 203, 232, 0.35); border-radius: 8px; }
+.ac-shelf-t { margin: 0 0 0.45rem; font-size: 0.8rem; color: var(--band); }
+.ac-shelf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.5rem; }
+.ac-obj { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.5rem 0.7rem; font: inherit; text-align: left; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 6px; cursor: pointer; }
+.ac-obj:hover:not(:disabled) { background: var(--sun); }
+.ac-obj.is-sel { outline: 4px solid #E0B63A; outline-offset: 2px; }
+.ac-obj-t { font-size: 0.92rem; }
+.ac-obj-cap { display: flex; flex-direction: column; gap: 0.1rem; font-size: 0.85rem; font-weight: 600; line-height: 1.5; }
+.ac-obj-hint { font-size: 0.72rem; color: var(--ink-soft); }
+
+/* 凡例 */
+.ac-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin: 0; padding: 0; list-style: none; font-size: 0.8rem; font-weight: 700; color: var(--ink-soft); }
+.ac-legend li { display: flex; align-items: center; gap: 0.3rem; }
+.ac-legend .legend-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--chip); }
+
+/* 結果（右の引き出し） */
+.ac-result { position: relative; flex: 0 0 min(400px, 42%); margin: 0; max-height: none; overflow-y: auto; padding: 0.9rem 1rem; background: var(--surface); border-left: 2px solid var(--paper-deep); border-radius: 0; box-shadow: -6px 0 18px rgba(35, 40, 66, 0.08); }
+.is-fresh .ac-result { animation: ac-slide 0.35s ease both; }
+@keyframes ac-slide { from { transform: translateX(20px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---------- 下：作業スペース ---------- */
+.ac-work { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0.7rem; min-height: 0; padding: 0.7rem 1rem 0.8rem; background: var(--paper-deep); border-top: 2px solid #C3C3D8; }
+.ac-work .atk-splitter { position: absolute; left: 0; right: 0; top: -7px; height: 12px; cursor: ns-resize; display: flex; justify-content: center; align-items: center; }
+.ac-work .atk-splitter-grip { width: 56px; height: 5px; background: #9a9cb8; border-radius: 3px; }
+.ac-col { display: flex; flex-direction: column; gap: 0.45rem; min-height: 0; max-height: none; overflow-y: auto; padding: 0.55rem 0.7rem; background: var(--surface); border: 0; border-radius: 8px; }
+.ac-col-t { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.82rem; font-weight: 800; color: var(--ink-soft); }
+.ac-unsel { padding: 0.1rem 0.5rem; font: inherit; font-size: 0.75rem; color: var(--ink-soft); background: transparent; border: 1px dashed var(--ink-soft); border-radius: 4px; cursor: pointer; }
+.ac-empty-hint { margin: 0; font-size: 0.88rem; line-height: 1.6; color: var(--ink-soft); }
+
+.ac-cmds { display: grid; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); gap: 0.45rem; }
+.ac-cmd { display: flex; flex-direction: column; gap: 0.15rem; width: 100%; padding: 0.5rem 0.7rem; font: inherit; text-align: left; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 6px; box-shadow: 0 2px 0 var(--ink); cursor: pointer; }
+.ac-cmd:hover:not(:disabled) { background: var(--sun); }
+.ac-cmd:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+.ac-cmd .atk-cmd-name { display: flex; align-items: center; gap: 0.4rem; font-weight: 800; }
+.ac-cmd .atk-cmd-desc { display: block; font-size: 0.75rem; font-weight: 600; line-height: 1.45; color: var(--ink-soft); }
+.ac-cmd.is-off { opacity: 0.5; box-shadow: none; border-style: dashed; cursor: not-allowed; }
+.ac-cmd.is-quiet { font-weight: 600; background: transparent; border-style: dashed; box-shadow: none; }
+.ac-cmd .atk-new { padding: 0 0.35rem; font-size: 0.65rem; color: #fff; background: var(--mallory); border-radius: 3px; }
+
+.ac-inv { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 0.45rem; }
+.ac-item { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.45rem 0.65rem; font: inherit; text-align: left; color: var(--ink); background: #fff; border: 2px solid var(--paper-deep); border-left: 6px solid var(--band); border-radius: 6px; cursor: pointer; }
+.ac-item:hover:not(:disabled) { border-color: var(--ink); border-left-color: var(--band); }
+.ac-item b { font-size: 0.85rem; }
+.ac-item .atk-card-body { font-size: 0.8rem; line-height: 1.45; color: var(--ink-soft); word-break: break-all; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ac-item .atk-chips { font-size: 0.72rem; font-weight: 700; color: var(--band); }
+.ac-item.kind-text { border-left-color: #D9892F; }
+.ac-item.kind-key { border-left-color: #747093; }
+.ac-item.kind-hash, .ac-item.kind-mac { border-left-color: #347C79; }
+.ac-item.is-sel { outline: 4px solid #E0B63A; outline-offset: 1px; }
+.ac-item.is-candidate { outline: 3px solid #E0B63A; animation: ac-blink 1.2s ease-in-out infinite; }
+.ac-item.is-off { opacity: 0.4; cursor: not-allowed; }
+@keyframes ac-blink { 50% { outline-color: transparent; } }
+
+/* チュートリアルの的 */
+.atk-console .tutorial-target { outline: 4px solid #E0B63A; outline-offset: 3px; animation: ac-blink 1.2s ease-in-out infinite; }
+
+/* 通知（盤面ではなく、作業スペースの少し上に） */
+.side-back .atk-toast { left: 50%; bottom: calc(var(--atk-mb-h, 240px) + 0.8rem); }
+
+/* ---------- 狭い画面 ---------- */
+@media (max-width: 900px) {
+  .ac-actions { justify-content: flex-start; }
+  .ac-zones, .ac-field { grid-template-columns: 4.5rem minmax(0, 1fr) 4.5rem; }
+  .ac-person-fig { width: 32px; height: 40px; }
+  .ac-track { padding: 0.4rem 0.5rem; }
+  .ac-stage { flex-direction: column; }
+  .ac-result { flex: none; max-height: 50%; border-left: 0; border-top: 2px solid var(--paper-deep); }
+  .ac-work { grid-template-columns: 1fr; overflow-y: auto; }
+}
+
+/* 成功して結果を出している間は、作業スペースをたたみ、結果を縦いっぱいに読めるようにする */
+.atk-console.has-result { grid-template-rows: auto minmax(0, 1fr) 0; }
+.atk-console.has-result .ac-work { display: none; }
+.atk-console.is-auto .ac-pkt:disabled, .atk-console.is-auto .ac-obj:disabled { opacity: 1; }
+
+/* スマホなど、狭くて低い画面：枠で区切らず、上から下へ、1枚でスクロールする */
+@media (max-width: 700px) {
+  .atk-console, .atk-console.has-result { display: block; overflow-y: auto; }
+  .atk-console .ac-stage { display: block; }
+  .atk-console .ac-main { overflow: visible; }
+  .atk-console .ac-result { max-height: none; }
+  .atk-console .ac-work { display: grid; min-height: 0; padding-top: 1rem; }
+  .atk-console.has-result .ac-work { display: none; }
+  .ac-zones, .ac-field { grid-template-columns: 3.4rem minmax(0, 1fr) 3.4rem; gap: 0.35rem; }
+  .ac-zone-l, .ac-zone-r { font-size: 0.65rem; }
+  .ac-person-fog { display: none; }
+  .ac-pkt { padding: 0.45rem 0.6rem; }
+  .ac-pkt-state { margin-left: 0; flex-basis: 100%; }
+}
+
+/* ---------- 通信カード：調べる前は「？」、調べたら、見えた文字列だけ ---------- */
+.ac-pkt { border-left-color: #8A8FAE; }
+.ac-pkt:not(.is-analysed) { background: #ECECF4; border-style: dashed; }
+.ac-pkt-q { position: absolute; right: 0.9rem; top: 50%; transform: translateY(-50%); font-size: 2.2rem; font-weight: 900; color: #A9ACC6; pointer-events: none; }
+.ac-pkt-k { font-size: 0.75rem; font-weight: 800; color: var(--band); }
+.ac-pkt.is-analysed .ac-pkt-body { font-family: var(--font-mono, monospace); }
+
+/* ---------- 落ちている情報：小さな「？」の札。クリックで調べる ---------- */
+.ac-shelf { padding: 0.5rem 0.7rem; }
+.ac-shelf-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ac-obj { position: relative; }
+.ac-obj.is-hidden { flex: 0 0 auto; width: 6.4rem; height: 4.2rem; align-items: center; justify-content: center; gap: 0; padding: 0.3rem; background: #CFD0DE; border: 2px dashed #8A8FAE; color: var(--ink-soft); }
+.ac-obj.is-hidden:hover:not(:disabled) { background: #BFC1D4; border-color: var(--band); color: var(--band); }
+.ac-obj-q { font-size: 1.7rem; font-weight: 900; line-height: 1; }
+.ac-obj.is-hidden .ac-obj-hint { font-size: 0.66rem; font-weight: 800; white-space: nowrap; }
+.ac-obj.is-open { flex: 0 1 15rem; animation: ac-pop 0.3s ease both; }
+
+@media (max-width: 700px) {
+  .ac-field { grid-template-columns: 3.4rem minmax(0, 1fr) 3.4rem; gap: 0.35rem; }
+}
+
+/* ---------- 調べる前の線：「線 N」と、まん中に大きな「？」だけ ---------- */
+.ac-pkt.is-unknown { align-items: center; justify-content: center; min-height: 5.4rem; padding: 1.9rem 0.85rem 1.3rem; }
+.ac-pkt.is-unknown .ac-pkt-head { position: absolute; left: 0.7rem; right: 0.7rem; top: 0.45rem; }
+.ac-pkt.is-unknown .ac-pkt-q { position: static; transform: none; font-size: 2.6rem; line-height: 1; color: #8A8FAE; }
+.ac-pkt.is-unknown .ac-pkt-hint { position: absolute; left: 0.85rem; bottom: 0.35rem; }
+
+/* ---------- 公開ゾーンに散らばっている「？」 ---------- */
+.ac-scatter { position: relative; height: 7.5rem; margin: 0 0.6rem 0.6rem; border-top: 1px dashed rgba(94, 100, 130, 0.25); }
+.ac-dot { position: absolute; display: grid; place-items: center; width: 2.8rem; height: 2.8rem; padding: 0; font: inherit; font-size: 1.35rem; font-weight: 900; color: #6E7394; background: #CFD0DE; border: 2px dashed #8A8FAE; border-radius: 50%; transform: rotate(var(--rot, 0deg)); cursor: pointer; transition: transform 0.15s, background 0.15s; }
+.ac-dot:hover:not(:disabled) { color: #fff; background: var(--band); border-style: solid; border-color: var(--band); transform: rotate(0) scale(1.15); }
+.ac-dot:disabled { cursor: default; }
